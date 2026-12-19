@@ -17,11 +17,11 @@ Android 版基于原生 Android TV 开发，采用 Material Design 3 视觉风�
 
 Android 5.0+，ARM64/ARM32 架构。
 
-[下载最新 Android 安装包](https://github.com/heavenke/AuroraTV-Public/releases/latest/download/AuroraTV-v1.0.19.261216-release-signed.apk) · [更新日志](CHANGELOG.md)
+[下载最新 Android 安装包](https://github.com/heavenke/AuroraTV-Public/releases/latest/download/AuroraTV-v1.2.0.261220-release-signed.apk) · [更新日志](CHANGELOG.md)
 
 ## iOS（iPhone）
 
-iOS 版提供直播、频道节目单、媒体库浏览和点播。**当前仅支持 iPhone，暂未上架 App Store，安装需自行签名。** [查看 iPhone 实机截图](#iphone-实机截图)
+iOS 版提供直播、频道节目单、媒体库浏览和点播。**当前仅支持 iPhone，暂未上架 App Store，安装需自行签名。** [下载 iPhone 安装包](https://github.com/heavenke/AuroraTV-Public/releases/tag/ios-v1.0.0.261220) · [查看 iPhone 实机截图](#iphone-实机截图)
 
 ## 配置与使用教程
 
