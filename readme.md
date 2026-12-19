@@ -7,13 +7,21 @@
   界面预览 · 使用指南 · 应用下载
 </p>
 
-基于原生 Android TV 开发的多媒体聚合播放平台, 采用Material Design 3视觉风格设计, 兼容 Android TV、机顶盒、手机、平板、车机, 支持遥控器、PC键盘与触屏操作。
+极光视界是一款支持直播和点播的多媒体聚合播放器，提供 Android 与 iOS 版本。
 
 # 设备要求
 
+## Android
+
+Android 版基于原生 Android TV 开发，采用 Material Design 3 视觉风格，适用于 Android TV、机顶盒、手机、平板和车机，支持遥控器、PC 键盘与触屏操作。
+
 Android 5.0+，ARM64/ARM32 架构。
 
-[下载最新安装包](https://github.com/heavenke/AuroraTV-Public/releases/latest/download/AuroraTV-v1.0.19.261216-release-signed.apk) · [更新日志](CHANGELOG.md)
+[下载最新 Android 安装包](https://github.com/heavenke/AuroraTV-Public/releases/latest/download/AuroraTV-v1.0.19.261216-release-signed.apk) · [更新日志](CHANGELOG.md)
+
+## iOS（iPhone）
+
+iOS 版提供直播、频道节目单、媒体库浏览和点播。**当前仅支持 iPhone，暂未上架 App Store，安装需自行签名。** [查看 iPhone 实机截图](#iphone-实机截图)
 
 ## 配置与使用教程
 
@@ -22,6 +30,8 @@ Android 5.0+，ARM64/ARM32 架构。
 从安装和首次向导开始，了解直播、节目单、台标、点播来源、分类排序、播放操作与日志导出。
 
 ## 功能
+
+以下为 Android 版功能。
 
 - **媒体聚合**　接入影视服务器、挂载网盘、聚合存储(OpenList)，支持多站点、二级媒体库、搜索、筛选及自定义首页分类，支持后台刮削、自带 NFO 和封面海报补全。
 - **直播观看**　M3U/TXT 混合聚合，收藏、数字选台、多线路切换，EPG节目单支持 XMLTV、DIYP、超级直播格式与台标接口。
@@ -35,6 +45,8 @@ Android 5.0+，ARM64/ARM32 架构。
 
 ## 已支持列表
 
+以下为 Android 版兼容来源。
+
 - **影视服务器:**　飞牛影视、Emby、Jellyfin
 - **网盘挂载:**　夸克网盘、百度网盘、115网盘、天翼云盘、迅雷网盘、光鸭云盘
 - **兼容点播源:**　TVBox(Json/Python)
@@ -42,7 +54,9 @@ Android 5.0+，ARM64/ARM32 架构。
 
 ## 界面
 
-截图来自早期版本；播放设置以当前使用指南为准。
+### Android 实机截图
+
+截图来自早期版本，播放设置以当前使用指南为准。
 
 | 电视 | 平板 |
 | --- | --- |
@@ -52,6 +66,16 @@ Android 5.0+，ARM64/ARM32 架构。
 | 手机直播页 | 手机媒体库 |
 | --- | --- |
 | <img src="images/phone-live.jpg" alt="手机端直播界面" width="600"> | <img src="images/phone-library.jpg" alt="手机端媒体库界面" width="600"> |
+
+### iPhone 实机截图
+
+| 媒体库 | 影片详情 | 添加媒体源 |
+| --- | --- | --- |
+| <img src="images/ios-library.webp" alt="iPhone 媒体库" width="260"> | <img src="images/ios-detail.webp" alt="iPhone 影片详情" width="260"> | <img src="images/ios-add-source.webp" alt="iPhone 添加媒体源" width="260"> |
+
+| 频道节目单 | 直播播控 |
+| --- | --- |
+| <img src="images/ios-live-guide.webp" alt="iPhone 频道与节目单面板" width="600"> | <img src="images/ios-live-controls.webp" alt="iPhone 直播播控面板" width="600"> |
 
 ## 致谢
 
@@ -74,7 +98,7 @@ Android 5.0+，ARM64/ARM32 架构。
 
 第三方组件适用各自许可证，相关修改、调试与库替换权利见下方许可说明。
 
-反馈时请附设备、Android 版本、解码／渲染方式及复现步骤，最好能提供调试日志。
+反馈时请附设备、Android 或 iOS 系统版本、解码／渲染方式及复现步骤，最好能提供调试日志。
 
 [第三方组件说明](THIRD_PARTY_NOTICES.md) · [第三方源码与替换材料](third-party/) · [库替换说明](Library-replacement.md)
 
