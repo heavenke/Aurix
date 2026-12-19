@@ -2,8 +2,9 @@
 
 ## iPhone v1.0.0.261220
 
-- 首次发布 iPhone 版，支持直播、点播、媒体库与 14 种界面语言。
-- 新增随主题切换的桌面图标及深色外观。安装 IPA 需要自行签名。
+首个 iPhone 正式版，基本复刻Android版所有功能, 仅不支持加载TVBox的jar/so(这依赖Android 系统API)。
+
+仅支持 iPhone，暂未上架 App Store，下载 IPA 后需自行签名安装。
 
 ## Android v1.2.0.261220
 
