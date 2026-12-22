@@ -31,8 +31,6 @@ iOS 版提供直播、频道节目单、媒体库浏览和点播。**当前仅�
 
 ## 功能
 
-以下为 Android 版功能。
-
 - **媒体聚合**　接入影视服务器、挂载网盘、聚合存储(OpenList)，支持多站点、二级媒体库、搜索、筛选及自定义首页分类，支持后台刮削、自带 NFO 和封面海报补全。
 - **直播观看**　M3U/TXT 混合聚合，收藏、数字选台、多线路切换，EPG节目单支持 XMLTV、DIYP、超级直播格式与台标接口。
 - **快速换台**　专项适配 rtp2httpd HTTP TS/FCC，保留完整地址参数，协调输入连接和画面交接。效果依服务端 FCC 能力、网络与终端解码性能而定。[rtp2httpd](https://github.com/stackia/rtp2httpd)
@@ -43,13 +41,11 @@ iOS 版提供直播、频道节目单、媒体库浏览和点播。**当前仅�
 - **便捷操作**　扫码或本机 WebUI 配置，手机竖屏浏览、横屏播放，支持触控手势设置、清晰焦点与操作引导，支持点播长按临时 2× 快进(可在点播设置中调整倍率)。
 - **持续更新**　支持在线更新，长期维护。
 
-## 已支持列表
-
-以下为 Android 版兼容来源。
+## 已支持媒体来源列表
 
 - **影视服务器:**　飞牛影视、Emby、Jellyfin
 - **网盘挂载:**　夸克网盘、百度网盘、115网盘、天翼云盘、迅雷网盘、光鸭云盘
-- **兼容点播源:**　TVBox(Json/Python)
+- **兼容点播源:**　TVBox(Json/Python)·iOS仅有限支持(某些特性仅Android支持)
 - **其它类型:**　OpenList、WebDav、SMB共享
 
 ## 界面
@@ -86,7 +82,7 @@ iOS 版提供直播、频道节目单、媒体库浏览和点播。**当前仅�
 
 ## 交流群组
 
-![https://t.me/aurora_tv_channel](docs/Telegram/tg_channel_qr.png)
+![https://t.me/aurora_tv_channel](docs/Telegram/tg_group_qr.png)
 
 # 关于
 
