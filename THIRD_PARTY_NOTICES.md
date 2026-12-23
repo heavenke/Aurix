@@ -2,9 +2,9 @@
 
 [iPhone 版第三方组件与对应源码](third-party/ios/README.md)
 
-本清单记录极光视界 Aurora TV 使用的第三方组件。各发行包的组件版本以随包通知和对应校验清单为准。
+本清单记录极光聚合 Aurix 使用的第三方组件。各发行包的组件版本以随包通知和对应校验清单为准。
 
-极光视界应用主体采用闭源分发。下列第三方软件保留原作者版权及各自许可证，媒体容器、编解码、字幕、加密和网络等能力中包含这些组件的工作。应用主体与品牌的授权说明、第三方软件的授权范围分别依照其相应条款执行。
+极光聚合应用主体采用闭源分发。下列第三方软件保留原作者版权及各自许可证，媒体容器、编解码、字幕、加密和网络等能力中包含这些组件的工作。应用主体与品牌的授权说明、第三方软件的授权范围分别依照其相应条款执行。
 
 ## 主要随包组件
 
@@ -55,7 +55,7 @@ MPV 0.42.0 与 FFmpeg 9.0.2、libplacebo 7.387.0、libass 0.17.5、mbedTLS 3.6.7
 
 使用者保留依据相应 LGPL 许可证复制、研究、修改和再分发这些库的权利，以及为使用修改后的库和调试相关修改所需的替换、重新链接与逆向工程权利。这些权利依相应许可证优先适用。完整条款见本仓库附带的许可证原文。[LGPL 2.1 原文](LICENSES/LGPL-2.1.txt)、[LGPL 3.0 原文](LICENSES/LGPL-3.0.txt)、[GPL 3.0 基础条款](LICENSES/GPL-3.0.txt)
 
-本版本第三方库的源码、构建资料、原始版权通知及制品对应关系在公众版仓库中增量维护，清单记录原生版本标识、上游提交和构建说明。Android 应用业务实现的授权范围由应用自身说明确定。[第三方源码与构建材料](https://github.com/heavenke/AuroraTV-Public/tree/main/third-party)
+本版本第三方库的源码、构建资料、原始版权通知及制品对应关系在公众版仓库中增量维护，清单记录原生版本标识、上游提交和构建说明。Android 应用业务实现的授权范围由应用自身说明确定。[第三方源码与构建材料](https://github.com/heavenke/Aurix/tree/main/third-party)
 
 共享库替换、重新链接及 Android 自签安装的操作流程另附说明。[第三方共享库替换与重新打包](Library-replacement.md)
 
@@ -84,7 +84,7 @@ MPV 0.42.0 与 FFmpeg 9.0.2、libplacebo 7.387.0、libass 0.17.5、mbedTLS 3.6.7
 
 ## 挂载媒体库与刮削
 
-SMB 挂载使用 SMBJ、ASN One、MBassador、SLF4J 和 Bouncy Castle。网页元数据解析使用 jsoup。相关许可与通知见 [LICENSES](LICENSES)。挂载媒体库的在线资料可来自 IMDb、豆瓣、TMDB、Wikidata 和中文维基百科。Aurora TV 使用 TMDB 资料，未经 TMDB 认证或背书。
+SMB 挂载使用 SMBJ、ASN One、MBassador、SLF4J 和 Bouncy Castle。网页元数据解析使用 jsoup。相关许可与通知见 [LICENSES](LICENSES)。挂载媒体库的在线资料可来自 IMDb、豆瓣、TMDB、Wikidata 和中文维基百科。Aurix 使用 TMDB 资料，未经 TMDB 认证或背书。
 
 ## 网盘协议参考
 
