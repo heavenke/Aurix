@@ -271,7 +271,7 @@
 - 改进更新下载的中断恢复与重试，增强在线服务异常时的可用性。
 - 修复竖屏频道分组首次点击与高亮，优化公告及提示对话框。
 
-[完整配置与使用教程](https://github.com/heavenke/AuroraTV-Public/wiki) · [官网指南](https://aurora-tv.com/guide/getting-started)
+[完整配置与使用教程](https://github.com/heavenke/Aurix/wiki) · [官网指南](https://aurora-tv.com/guide/getting-started)
 
 ## v1.0.5.261116
 

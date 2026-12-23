@@ -23,7 +23,7 @@ LGPL 3.0 原文引用 GPL 3.0 的基础条款，两份原文一起提供。各�
 
 ## 对应源码与构建资料
 
-公众版仓库提供第三方源码与构建资料，其中的清单记录版本、固定上游提交、补丁、构建配置、来源及校验值。按对应清单查阅每个组成部分的版权与许可。[第三方材料](https://github.com/heavenke/AuroraTV-Public/tree/main/third-party)
+公众版仓库提供第三方源码与构建资料，其中的清单记录版本、固定上游提交、补丁、构建配置、来源及校验值。按对应清单查阅每个组成部分的版权与许可。[第三方材料](https://github.com/heavenke/Aurix/tree/main/third-party)
 
 共享库替换、重新链接、APK 自签及更新流程见专门说明。[第三方共享库替换与重新打包](../Library-replacement.md)
 

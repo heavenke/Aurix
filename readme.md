@@ -1,13 +1,13 @@
-![极光视界 Aurora TV](docs/brand/banner.png)
+![极光聚合 Aurix](docs/brand/banner.png)
 
-# 极光视界 · Aurora TV
+# 极光聚合 · Aurix
 
 <p align="center">
-  <a href="https://aurora-tv.com/"><strong>🌌 极光视界官网正式上线 · aurora-tv.com</strong></a><br>
+  <a href="https://aurora-tv.com/"><strong>🌌 极光聚合官网正式上线 · aurora-tv.com</strong></a><br>
   界面预览 · 使用指南 · 应用下载
 </p>
 
-极光视界是一款支持直播和点播的多媒体聚合播放器，提供 Android 与 iOS 版本。
+极光聚合是一款支持直播和点播的多媒体聚合播放器，提供 Android 与 iOS 版本。
 
 # 设备要求
 
@@ -17,15 +17,15 @@ Android 版基于原生 Android TV 开发，采用 Material Design 3 视觉风�
 
 Android 5.0+，ARM64/ARM32 架构。
 
-[下载最新 Android 安装包](https://github.com/heavenke/AuroraTV-Public/releases/latest/download/AuroraTV-v1.2.2.261223-release-signed.apk) · [更新日志](CHANGELOG.md)
+[下载最新 Android 安装包](https://github.com/heavenke/Aurix/releases/latest/download/AuroraTV-v1.2.2.261223-release-signed.apk) · [更新日志](CHANGELOG.md)
 
 ## iOS（iPhone）
 
-iOS 版提供直播、频道节目单、媒体库浏览和点播。**当前仅支持 iPhone，暂未上架 App Store，安装需自行签名。** [下载 iPhone 安装包](https://github.com/heavenke/AuroraTV-Public/releases/tag/ios-v1.0.2.261223) · [查看 iPhone 实机截图](#iphone-实机截图)
+iOS 版提供直播、频道节目单、媒体库浏览和点播。**当前仅支持 iPhone，暂未上架 App Store，安装需自行签名。** [下载 iPhone 安装包](https://github.com/heavenke/Aurix/releases/tag/ios-v1.0.2.261223) · [查看 iPhone 实机截图](#iphone-实机截图)
 
 ## 配置与使用教程
 
-[📖 图文配置与使用教程（GitHub Wiki）](https://github.com/heavenke/AuroraTV-Public/wiki) · [官网使用指南](https://aurora-tv.com/guide/getting-started)
+[📖 图文配置与使用教程（GitHub Wiki）](https://github.com/heavenke/Aurix/wiki) · [官网使用指南](https://aurora-tv.com/guide/getting-started)
 
 从安装和首次向导开始，了解直播、节目单、台标、点播来源、分类排序、播放操作与日志导出。
 
@@ -86,11 +86,11 @@ iOS 版提供直播、频道节目单、媒体库浏览和点播。**当前仅�
 
 # 关于
 
-极光视界主体架构是自行设计, 部份实现由AI辅助开发。
+极光聚合主体架构是自行设计, 部份实现由AI辅助开发。
 
-极光视界只提供解码播放功能, 媒体内容由用户自行配置的来源提供。
+极光聚合只提供解码播放功能, 媒体内容由用户自行配置的来源提供。
 
-本应用主体版权归「极光视界」所有并保留全部权利，未经授权不得进行逆向破解及收费分发。
+本应用主体版权归「极光聚合」所有并保留全部权利，未经授权不得进行逆向破解及收费分发。
 
 第三方组件适用各自许可证，相关修改、调试与库替换权利见下方许可说明。
 
@@ -98,4 +98,4 @@ iOS 版提供直播、频道节目单、媒体库浏览和点播。**当前仅�
 
 [第三方组件说明](THIRD_PARTY_NOTICES.md) · [第三方源码与替换材料](third-party/) · [库替换说明](Library-replacement.md)
 
-Copyright © 2026 AuroraTV All Rights Reserved.
+Copyright © 2026 Aurix All Rights Reserved.

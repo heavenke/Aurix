@@ -3,7 +3,7 @@ Source branding in the setup wizard
 FnOS Video
 The recognizable mark is based on the original vector silhouette from the
 user-provided FnOS Video Android application, version 1.12.2. Its palette and
-surrounding tile have been adapted to Aurora TV. FnOS marks belong to their owner.
+surrounding tile have been adapted to Aurix. FnOS marks belong to their owner.
 
 Emby
 The mark uses the Emby outline distributed by Simple Icons under CC0 1.0.
@@ -14,7 +14,7 @@ trademark. The CC0 legal text is included in CC0-1.0.txt.
 Jellyfin
 Copyright Jellyfin contributors. Based on the original icon-transparent.svg.
 https://github.com/jellyfin/jellyfin-ux/blob/master/branding/SVG/icon-transparent.svg
-The original contours are retained in the XML source mark on an Aurora TV tile.
+The original contours are retained in the XML source mark on an Aurix tile.
 This artwork adaptation is available under Creative Commons Attribution-ShareAlike
 4.0 International. Its editable contours are ic_source_jellyfin.xml in the Android
 resources. See Jellyfin-branding-LICENSE.txt for the license text.
@@ -32,7 +32,7 @@ The station logos used on the channel-logo setup page were supplied by the user.
 They identify their corresponding broadcasters and retain their original colors.
 All trademarks remain the property of their respective owners.
 
-OpenList logo — designed by @ubnm (https://github.com/ubnm), OpenList Team. HD remaster: @meethuthu; vector conversion: @cxw620. https://github.com/OpenListTeam/Logo/blob/a0393230a7cdba2d530f611d32755f7e40543ab5/logo.svg . Aurora TV adapts the two original paths to Android vector and web icons with theme colors. This adapted logo is distributed under CC BY-NC-SA 4.0; see OpenList-logo-CC-BY-NC-SA-4.0.txt.
+OpenList logo — designed by @ubnm (https://github.com/ubnm), OpenList Team. HD remaster: @meethuthu; vector conversion: @cxw620. https://github.com/OpenListTeam/Logo/blob/a0393230a7cdba2d530f611d32755f7e40543ab5/logo.svg . Aurix adapts the two original paths to Android vector and web icons with theme colors. This adapted logo is distributed under CC BY-NC-SA 4.0; see OpenList-logo-CC-BY-NC-SA-4.0.txt.
 
 115 Desktop
 The original 256x256 icon was extracted at the user's request from the
