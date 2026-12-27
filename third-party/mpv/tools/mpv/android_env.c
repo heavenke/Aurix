@@ -15,6 +15,7 @@
 #include <libavutil/error.h>
 #include <libavutil/time.h>
 #include <media/NdkMediaCodec.h>
+static jmethodID hdr10plus_support, hdr10plus_fallback;
 
 __attribute__((visibility("default")))
 int aurora_mpv_android_initialize(JavaVM *vm, jobject application_context)
@@ -29,6 +30,10 @@ const char *aurora_mpv_ffmpeg_license(void) { return avutil_license(); }
 
 __attribute__((visibility("default")))
 const char *aurora_mpv_ffmpeg_configuration(void) { return avcodec_configuration(); }
+
+/* Optional decoder option; older replaceable cores do not export this capability. */
+__attribute__((visibility("default")))
+int aurora_mpv_android_hdr10plus_filter_supported(void) { return hdr10plus_support && hdr10plus_fallback; }
 
 /* Optional output ABI. Only an observer accepting a codec's actual Surface
  * receives callbacks; ordinary libmpv/OpenGL use remains independent of it. */
@@ -170,6 +175,10 @@ int aurora_mpv_android_set_output_observer(JNIEnv *env, jobject observer)
         prepare_texture_frame = (*env)->GetMethodID(env, type, "prepareTextureFrame", "(Landroid/view/Surface;JJ)J");
         texture_frame_submitted = (*env)->GetMethodID(env, type, "onTextureFrameSubmitted", "(Landroid/view/Surface;JJIJ)V");
         codec_result = (*env)->GetMethodID(env, type, "onCodecResult", "(JJLjava/lang/String;Ljava/lang/String;IIIIII)V");
+        if ((*env)->ExceptionCheck(env)) (*env)->ExceptionClear(env);
+        hdr10plus_support = (*env)->GetMethodID(env, type, "hdr10PlusSupport", "(Ljava/lang/String;)I");
+        if ((*env)->ExceptionCheck(env)) (*env)->ExceptionClear(env);
+        hdr10plus_fallback = (*env)->GetMethodID(env, type, "onHdr10PlusFallback", "(JJ)V");
         (*env)->DeleteLocalRef(env, type);
         if ((*env)->ExceptionCheck(env)) (*env)->ExceptionClear(env);
         if (!media_library) media_library = dlopen("libmediandk.so", RTLD_NOW | RTLD_LOCAL);
@@ -181,6 +190,36 @@ int aurora_mpv_android_set_output_observer(JNIEnv *env, jobject observer)
     int flags = atomic_load(&output_observer) ? 61 | (set_frame_callback ? 2 : 0) : 0;
     pthread_mutex_unlock(&output_lock);
     return flags;
+}
+
+__attribute__((visibility("default")))
+int aurora_mpv_android_hdr10plus_support(const char *codec)
+{
+    jobject observer = atomic_load(&output_observer);
+    if (!observer || !hdr10plus_support || !codec) return -1;
+    int attached, result = -1;
+    JNIEnv *env = output_env(&attached);
+    if (!env) return -1;
+    jstring name = (*env)->NewStringUTF(env, codec);
+    if (name && !(*env)->ExceptionCheck(env)) {
+        int value = (*env)->CallIntMethod(env, observer, hdr10plus_support, name);
+        if (!(*env)->ExceptionCheck(env) && (value == 0 || value == 1)) result = value;
+    }
+    if (name) (*env)->DeleteLocalRef(env, name);
+    output_env_done(env, attached);
+    return result;
+}
+
+__attribute__((visibility("default")))
+void aurora_mpv_android_hdr10plus_fallback(int64_t client, int64_t epoch)
+{
+    jobject observer = atomic_load(&output_observer);
+    if (!observer || !hdr10plus_fallback || client <= 0 || epoch <= 0) return;
+    int attached;
+    JNIEnv *env = output_env(&attached);
+    if (!env) return;
+    (*env)->CallVoidMethod(env, observer, hdr10plus_fallback, (jlong)client, (jlong)epoch);
+    output_env_done(env, attached);
 }
 
 /* Decoder results also cover copy-output codecs, which have no Java Surface.

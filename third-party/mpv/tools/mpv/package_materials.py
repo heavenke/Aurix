@@ -52,8 +52,8 @@ def main():
     for pattern in ('*.c', '*.py'):
         for test in (recipe/'tests').glob(pattern):
             materials['tools/mpv/tests/'+test.name] = test
-    for name in ('surface_texture_interop.py', 'surface_texture_interop.c', 'gpu_render_failure.py', 'dolby_vision_codec.py', 'dolby_vision_codec.inc',
-                 'dolby_vision_mapping.py', 'dolby_vision_mapping.inc', 'hdr_metadata.py', 'video_enhancement_layer.py', 'layered_video_metadata.py'):
+    for name in ('hevc_hdr10plus.py', 'hevc_hdr10plus.inc', 'surface_texture_interop.py', 'surface_texture_interop.c', 'gpu_render_failure.py', 'dolby_vision_codec.py', 'dolby_vision_codec.inc',
+                 'dolby_vision_mapping.py', 'dolby_vision_mapping.inc', 'hdr_metadata.py', 'video_enhancement_layer.py', 'layered_video_metadata.py', 'rtsp_replay.py', 'rtp_mpegts_buffers.py'):
         materials['tools/mpv/'+name] = recipe/name
     bridge_source = ROOT/'app/src/main/cpp/mpv_jni.c'
     # The replaceable LGPL core is public; the application's thin JNI remains

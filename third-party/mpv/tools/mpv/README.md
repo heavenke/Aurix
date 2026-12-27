@@ -61,7 +61,7 @@ python3 tools/mpv/package_materials.py --downloads ./downloads --native ./native
   --ndk /opt/android-ndk-r28c --output ./mpv-corresponding-source.zip
 ```
 
-收集器验证全部源码和产物摘要，包含所有源码归档、构建/链接配方、Android 环境帮助函数、两 ABI 清单、原始许可证及 NDK 通知，并更新 APK 内通知目录。公开分发新版本时，对应材料纳入同一版本标签的公众版仓库；GitHub 自动源码包包含这些资料，不额外上传源码附件。它不包含用户来源、配置、媒体、凭据或应用主体实现。
+收集器验证全部源码和产物摘要，包含所有源码归档、构建/链接配方、Android 环境帮助函数、两 ABI 清单、原始许可证及 NDK 通知，并更新 APK 内通知目录。公开分发新版本时必须随对应 APK 提供此附件，不能只提供上游仓库链接。它不包含用户来源、配置、媒体、凭据或应用主体实现。
 
 替换同 ABI 的 `lib/arm64-v8a/libaurora_mpv_core.so` 或 `lib/armeabi-v7a/libaurora_mpv_core.so`，保留公开 C API、Android 入口和 SONAME；薄 JNI 可继续使用 APK 原对象代码。核心导出表不锁定内容摘要，允许用户研究、修改和替换。重新打包、自签及必要调试权利见随包 `third_party/Library-replacement.md`。新增依赖时一并提供其兼容库和对应源码/许可。
 
@@ -71,4 +71,12 @@ python3 tools/mpv/package_materials.py --downloads ./downloads --native ./native
 
 探测保留完整启动包，禁止 `nobuffer` 丢掉补送关键帧；当前使用 2 秒流信息分析上限、8 MiB 探测上限，完整参数已就绪时可提前结束，避免在高码率 HEVC 两组参数之间加入时因缺少 VPS/SPS/PPS 而无法启动。关闭启动阶段额外帧率采样，保留 0.1 秒预读和 50 ms 音频缓冲。GL 线程仍按 MPV 目标呈现时刻等待，保持 A/V 同步。直播暂停、后台、换源和释放取消旧网络，恢复由统一控制器管理。HLS/点播沿用鉴权、Range 回退、广告及原始时间轴模块。性能结论以实机记录为准，本地模拟 TS 不代表运营商 FCC 的回源与补流性能。
 
-自动和硬解模式通常仅使用 MediaCodec；用户明确启用「色彩映射」时，杜比片源按上述选路策略使用软件解码，其余软件解码只在手动选择时开启。直播硬解统一保留待送显帧，并在 HDR 转 SDR 时使用 Reinhard 色调映射降低 GPU 计算量。配置按每个输入传递，直播策略不会留在随后打开的点播输入上。首次启动 SDK 21–23 选择 TextureView，SDK 24 及以上选择 SurfaceView，设备配置保留已保存的选择。
+自动和硬解模式优先使用 MediaCodec；用户明确启用「色彩映射」时，杜比片源按上述选路策略使用软件解码。HDR10+ 兼容处理优先保留硬解，处理后仍失败时允许同一影片回退软解。直播硬解统一保留待送显帧，并在 HDR 转 SDR 时使用 Reinhard 色调映射降低 GPU 计算量。配置按每个输入传递，直播策略不会留在随后打开的点播输入上。首次启动 SDK 21–23 选择 TextureView，SDK 24 及以上选择 SurfaceView，设备配置保留已保存的选择。
+
+## HDR10+ 兼容与验证
+
+`hevc_hdr10plus.py/.inc` 为 HEVC MediaCodec 增加默认关闭的 `aurora_hdr10plus_compat`。启用后，遇到真实 HDR10+ T.35 消息才查询实际选中组件的 Main10/HDR10/HDR10+ profile。组件仅声明基础层能力时，使用 CBS 逐消息移除已识别的 HDR10+ 动态元数据，保留 VCL、静态 HDR、其它 SEI 和包属性。能力未知、加密包及解析或写入失败保留原包。消息移除发生在提交解码器之前，同一输入不因兼容探测新增网络请求。
+
+核心通过可选接口提供能力位 128；旧核心与旧应用观察器保留原有播放行为。事件携带不可变客户端身份与输入代次，回退提示等到实际硬解出帧及映射状态确认后发送。关闭色彩映射使用 HDR10 基础层；开启时保留 MediaCodec 解码，由 GPU 完成现有 HDR 到 SDR 映射。
+
+`tests/hevc_hdr10plus_host.c` 覆盖选择性移除、混合 SEI、未知及截断标识、加密包、分配／引用／写入故障、包属性保留与能力缓存。宿主测试使用空的 `cbs.h`、`cbs_h265.h`、`cbs_sei.h` 头文件目录作为 `-I` 参数，其 CBS 故障桩仅用于测试。`tests/test_hevc_hdr10plus_patch.py --source <原始 mediacodecdec.c>` 校验事务式源码修改、重复应用及与既有杜比补丁的兼容。设备回归在 Android 测试中显式启用，普通测试不会请求用户媒体来源。

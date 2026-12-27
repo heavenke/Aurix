@@ -27,6 +27,9 @@ from hdr_metadata import apply_hdr_metadata
 from video_enhancement_layer import apply_video_enhancement_layer
 from layered_video_metadata import apply_layered_video_metadata
 from hevc_invalid_atc import apply_hevc_invalid_atc
+from hevc_hdr10plus import apply_hevc_hdr10plus
+from rtsp_replay import apply_rtsp_replay
+from rtp_mpegts_buffers import apply_rtp_mpegts_buffers
 
 ROOT = Path(__file__).resolve().parents[2]
 LOCK = json.loads((Path(__file__).with_name('sources.lock.json')).read_text(encoding='utf-8'))
@@ -237,6 +240,9 @@ extern void aurora_mpv_android_texture_frame_submitted(void *, int64_t, int64_t,
     apply_video_enhancement_layer(source_root / 'mpv')
     apply_layered_video_metadata(source_root / 'mpv')
     apply_hevc_invalid_atc(source_root / 'ffmpeg')
+    apply_hevc_hdr10plus(source_root / 'ffmpeg')
+    apply_rtsp_replay(source_root / 'ffmpeg')
+    apply_rtp_mpegts_buffers(source_root / 'ffmpeg', source_root / 'mpv')
     return source_root
 
 
@@ -368,16 +374,21 @@ def build_abi(args, sources, abi):
         'libavcodec/mediacodecdec_common.c', 'libavcodec/mediacodecdec_common.h',
         'libavcodec/mediacodec_wrapper.c', 'libavcodec/mediacodec_wrapper.h', 'libavcodec/bsf/h265_metadata.c',
         'libavcodec/bsf/aurora_hevc_invalid_atc.inc', 'libavcodec/bsf/aurora_hevc_invalid_atc_filter.inc',
-        'libavcodec/bsf/aurora_hevc_hlg_atc.inc')]
+        'libavcodec/bsf/aurora_hevc_hlg_atc.inc', 'libavcodec/aurora_hevc_hdr10plus.inc')]
     ffmpeg_inputs += sorted(path for path in (ffmpeg_root / 'libavcodec').glob('cbs*')
                             if path.suffix in ('.c', '.h'))
     ffmpeg_source_stamp = hashlib.sha256(''.join(digest(path) for path in ffmpeg_inputs).encode()).hexdigest()
+    rtsp_source_stamp = hashlib.sha256(''.join(digest(ffmpeg_root / 'libavformat' / name)
+        for name in ('rtsp.c', 'rtsp.h', 'rtspdec.c')).encode()).hexdigest()
+    rtp_buffer_stamp = hashlib.sha256(''.join(digest(ffmpeg_root / 'libavformat' / name)
+        for name in ('mpegts.c', 'demux.c')).encode()).hexdigest()
     ffmpeg_build = work/'build-ffmpeg'
     step('ffmpeg-hevc-guard', [['make', '-j'+str(args.jobs)], ['make', 'install']],
-         working=ffmpeg_build, source_stamp=ffmpeg_source_stamp)
+         working=ffmpeg_build, source_stamp=ffmpeg_source_stamp + ':' + rtsp_source_stamp + ':' + rtp_buffer_stamp)
 
     # The link-only path must also refresh a locally patched native VO.
     mpv_source_stamp = digest(sources / 'mpv/video/out/vo_mediacodec_embed.c')
+    demux_packet_stamp = digest(sources / 'mpv/demux/packet.c')
     texture_inputs = [sources / 'mpv' / name for name in (
         'video/out/hwdec/hwdec_surfacetexture.c', 'video/out/gpu/hwdec.c',
         'video/out/gpu/libmpv_gpu.c', 'video/out/gpu/video.h',
@@ -390,7 +401,7 @@ def build_abi(args, sources, abi):
     texture_source_stamp = hashlib.sha256(''.join(digest(path) for path in texture_inputs).encode()).hexdigest()
     step('mpv-native-output', [['ninja', '-C', str(work/'build-mpv'), '-j', str(args.jobs)],
          ['ninja', '-C', str(work/'build-mpv'), 'install']], step_env=meson_env,
-         source_stamp=mpv_source_stamp + ':' + texture_source_stamp + ':nobluray=1')
+         source_stamp=mpv_source_stamp + ':' + texture_source_stamp + ':' + demux_packet_stamp + ':nobluray=1')
 
     if args.stage != 'dependencies':
         bridge=ROOT/'app/src/main/cpp/mpv_jni.c'
@@ -422,12 +433,17 @@ def build_abi(args, sources, abi):
         (output/'build-manifest.json').write_text(json.dumps({'abi':abi,'androidApi':21,'mpv':'0.42.0',
             'license':'LGPL-3.0-or-later combined native component','gpl':False,'nonfree':False,
             **({'sha256':digest(output/'libaurora_mpv.so'),'bytes':(output/'libaurora_mpv.so').stat().st_size,
-                'bridgeObjectSha256':digest(obj)} if args.stage != 'core' else {}),
+                'bridgeObjectSha256':digest(obj),'bridgeSourceSha256':digest(bridge)} if args.stage != 'core' else {}),
             'mpvEnhancementLayerPatchSha256':digest(Path(__file__).with_name('video_enhancement_layer.py')),
             'mpvLayeredVideoMetadataPatchSha256':digest(Path(__file__).with_name('layered_video_metadata.py')),
             'remoteDiscNavigation':False,
             'coreSha256':digest(output/'libaurora_mpv_core.so'),'coreBytes':(output/'libaurora_mpv_core.so').stat().st_size,
             'ffmpegMediaCodecSourceSha256':ffmpeg_source_stamp,
+            'ffmpegRtspSourceSha256':rtsp_source_stamp,
+            'ffmpegRtpBufferSourceSha256':rtp_buffer_stamp,
+            'mpvDemuxPacketSourceSha256':demux_packet_stamp,
+            'hdr10PlusCompatibilityPatchSha256':hashlib.sha256(''.join(digest(Path(__file__).with_name(name)) for name in
+                ('hevc_hdr10plus.py', 'hevc_hdr10plus.inc')).encode()).hexdigest(),
             'dolbyVisionCodecPatchSha256':hashlib.sha256(''.join(digest(Path(__file__).with_name(name)) for name in
                 ('dolby_vision_codec.py', 'dolby_vision_codec.inc')).encode()).hexdigest(),
             'mpvNativeOutputSourceSha256':mpv_source_stamp,
