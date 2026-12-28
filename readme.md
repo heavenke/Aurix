@@ -3,7 +3,7 @@
 # 极光聚合 · Aurix
 
 <p align="center">
-  <a href="https://aurora-tv.com/"><strong>🌌 极光聚合官网正式上线 · aurora-tv.com</strong></a><br>
+  <a href="https://www.aurix-tv.com/"><strong>🌌 极光聚合官网正式上线 · www.aurix-tv.com</strong></a><br>
   界面预览 · 使用指南 · 应用下载
 </p>
 
@@ -25,7 +25,7 @@ iOS 版提供直播、频道节目单、媒体库浏览和点播。**当前仅�
 
 ## 配置与使用教程
 
-[📖 图文配置与使用教程（GitHub Wiki）](https://github.com/heavenke/Aurix/wiki) · [官网使用指南](https://aurora-tv.com/guide/getting-started)
+[📖 图文配置与使用教程（GitHub Wiki）](https://github.com/heavenke/Aurix/wiki) · [官网使用指南](https://www.aurix-tv.com/guide/getting-started)
 
 从安装和首次向导开始，了解直播、节目单、台标、点播来源、分类排序、播放操作与日志导出。
 
