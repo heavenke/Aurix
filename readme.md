@@ -21,7 +21,11 @@ Android 5.0+，ARM64/ARM32 架构。
 
 ## iOS（iPhone）
 
-iOS 版提供直播、频道节目单、媒体库浏览和点播。**当前仅支持 iPhone，暂未上架 App Store，安装需自行签名。** [下载 iPhone 安装包](https://github.com/heavenke/Aurix/releases/tag/ios-v1.0.5.261228) · [查看 iPhone 实机截图](#iphone-实机截图)
+iOS 版提供直播、频道节目单、媒体库浏览和点播。**当前仅支持 iPhone，暂未上架 App Store，安装需自行签名。**
+
+iOS 17+
+
+[下载 iPhone 安装包](https://github.com/heavenke/Aurix/releases/tag/ios-v1.0.5.261228) · [查看 iPhone 实机截图](#iphone-实机截图)
 
 ## 配置与使用教程
 
@@ -80,12 +84,8 @@ iOS 版提供直播、频道节目单、媒体库浏览和点播。**当前仅�
 - TVBox 爬虫采用了[takagen99](https://github.com/takagen99/Box) 大佬维护的TVBox仓库中部份代码。
 - 海报墙和播控面板借鉴了[飞牛播放器/飞牛TV](https://fnnas.com)。
 
-## 交流群组
-
-![https://t.me/aurora_tv_channel](docs/Telegram/tg_group_qr.png)
-
 # 关于
-
+| --- | --- |
 极光聚合主体架构是自行设计, 部份实现由AI辅助开发。
 
 极光聚合只提供解码播放功能, 媒体内容由用户自行配置的来源提供。
@@ -95,6 +95,15 @@ iOS 版提供直播、频道节目单、媒体库浏览和点播。**当前仅�
 第三方组件适用各自许可证，相关修改、调试与库替换权利见下方许可说明。
 
 反馈时请附设备、Android 或 iOS 系统版本、解码／渲染方式及复现步骤，最好能提供调试日志。
+
+------------------------------
+
+# 支持开发者
+
+* 如果您觉得极光好用, 愿意请我喝一杯咖啡的话,可以打赏, 🙏万分感谢!
+
+![赞赏码](images/appreciation.png)
+
 
 [第三方组件说明](THIRD_PARTY_NOTICES.md) · [第三方源码与替换材料](third-party/) · [库替换说明](Library-replacement.md)
 
