@@ -26,8 +26,16 @@ Chaquopy 固定源码提交为 `826262dee50f7abfd27edc9072996ddfe2ffbab2`。双 
 | [urllib3-2.8.0-LICENSE.txt](urllib3-2.8.0-LICENSE.txt) | https://pypi.org/project/urllib3/2.8.0/#files (wheel licenses/LICENSE.txt) | `130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686` |
 | [Chaquopy-pyelftools-0.26-LICENSE.txt](Chaquopy-pyelftools-0.26-LICENSE.txt) | https://raw.githubusercontent.com/chaquo/chaquopy/15.0.1/product/runtime/src/main/python/java/_vendor/pyelftools-0.26.dist-info/LICENSE.txt | `ae18bf4cb82f92af7547259177bc28bc48e4fc732518bcedfe690226288d3445` |
 | [Chaquopy-construct-2.06-LICENSE.txt](Chaquopy-construct-2.06-LICENSE.txt) | https://raw.githubusercontent.com/eliben/pyelftools/v0.26/elftools/construct/LICENSE | `f8d0c347a0dcc6ebe1671640dfae8d2411b6ded892e06a6764f8208b218b2af4` |
+| [beautifulsoup4-4.15.0-LICENSE.txt](beautifulsoup4-4.15.0-LICENSE.txt) | https://pypi.org/project/beautifulsoup4/4.15.0/ (wheel beautifulsoup4-4.15.0.dist-info/licenses/LICENSE) | `55b4d8d4b1e5bc86d10efac91b74c87bcb77526b0f5b9edaf8b9cd2adc7397b2` |
+| [soupsieve-4.1.6-LICENSE.txt](soupsieve-4.1.6-LICENSE.txt) | https://pypi.org/project/soupsieve/4.1.6/ (wheel soupsieve-4.1.6.dist-info/licenses/LICENSE.md) | `76a0acdb98c3a63681e20b6f096699ef8cad5fb35d56eef8387e0fa71d797a9a` |
+| [typing-extensions-4.16.0-LICENSE.txt](typing-extensions-4.16.0-LICENSE.txt) | https://pypi.org/project/typing-extensions/4.16.0/ (wheel typing_extensions-4.16.0.dist-info/licenses/LICENSE) | `3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf` |
+| [lxml-6.2.1-LICENSES.txt](lxml-6.2.1-LICENSES.txt) | https://pypi.org/project/lxml/6.2.1/#files (lxml-6.2.1/LICENSES.txt) | `388fa99f3bde4447cd5a4cbb114037be026854db6cfe89e112691c1d8abdcf3c` |
+| [libxml2-2.15.4-Copyright.txt](libxml2-2.15.4-Copyright.txt) | https://download.gnome.org/sources/libxml2/2.15/ (libxml2-2.15.4/Copyright) | `5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626` |
+| [libxslt-1.1.45-Copyright.txt](libxslt-1.1.45-Copyright.txt) | https://download.gnome.org/sources/libxslt/1.1/ (libxslt-1.1.45/Copyright) | `7e48e290b6bfccc2ec1b297023a1d77f2fd87417f71fbb9f50aabef40a851819` |
 
 ## 固定源码与重构建入口
+
+- lxml 6.2.1 静态链接 libxml2 2.15.4 和 libxslt 1.1.45，使用 Android API 21 与 CPython 3.11 构建。[固定源码、校验值和双 ARM 构建脚本](../third-party/python/build_android_lxml.py)
 
 - [Chaquopy 15.0.1 完整源码](https://github.com/chaquo/chaquopy/tree/826262dee50f7abfd27edc9072996ddfe2ffbab2)，包括运行时、JNI、Android target 补丁及 Python wheels 的配方。[target 构建版本](https://github.com/chaquo/chaquopy/blob/826262dee50f7abfd27edc9072996ddfe2ffbab2/target/build-all.sh)
 - [CPython 3.11.6 官方源码](https://www.python.org/ftp/python/3.11.6/Python-3.11.6.tgz)，完整历史许可及标准库所含第三方说明分别保留在 CPython LICENSE 与 stdlib NOTICES 中。

@@ -41,6 +41,11 @@ Python 来源使用 Chaquopy 15.0.1 与 Android CPython target 3.11.6-0，保留
 | urllib3 | 2.8.0 | MIT，[原文](LICENSES/urllib3-2.8.0-LICENSE.txt) |
 | charset-normalizer | 3.5.2 | MIT，[原文](LICENSES/charset_normalizer-3.5.2-LICENSE.txt) |
 | certifi / Mozilla CA 集合 | 2026.10.23 | MPL-2.0，[原始通知](LICENSES/certifi-2026.10.23-LICENSE.txt)、[MPL-2.0 全文](LICENSES/MPL-2.0.txt) |
+| Beautiful Soup | 4.15.0 | MIT，[原文](LICENSES/beautifulsoup4-4.15.0-LICENSE.txt) |
+| Soup Sieve | 4.1.6 | MIT，[原文](LICENSES/soupsieve-4.1.6-LICENSE.txt) |
+| typing-extensions | 4.16.0 | PSF-2.0，[原文](LICENSES/typing-extensions-4.16.0-LICENSE.txt) |
+| lxml | 6.2.1 | BSD-3-Clause 及附带声明，[原文](LICENSES/lxml-6.2.1-LICENSES.txt) |
+| libxml2 / libxslt | 2.15.4 / 1.1.45 | MIT，[libxml2 原文](LICENSES/libxml2-2.15.4-Copyright.txt)、[libxslt 原文](LICENSES/libxslt-1.1.45-Copyright.txt) |
 | CPython target 的 OpenSSL、SQLite、libffi、bzip2、liblzma | 3.0.5、3.39.2、3.4.4、1.0.8、5.4.5 | 各自保留 Apache-2.0、public-domain、MIT/BSD 等原声明，详见 [完整原文及固定来源](LICENSES/Python-SOURCES.md) |
 
 certifi 对应的 MPL 源码从官方同版本发布页获取，覆盖文件保持上游内容。[certifi 2026.10.23 官方源码发布](https://pypi.org/project/certifi/2026.10.23/#files)、[certifi 官方仓库](https://github.com/certifi/python-certifi)

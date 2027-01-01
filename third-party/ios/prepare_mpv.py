@@ -1,6 +1,6 @@
 """Prepare a local, pinned MPVKit package for the arm64 device target.
 
-Route the FFmpeg VT session imports and only the MPV video decoder output
+Route the FFmpeg VT session imports and only the MPV video decoder calls
 to our adapters in verified MPVKit 1.1.1 static archive members
 before linking. Keep the upstream download and all system symbols untouched.
 """
@@ -39,6 +39,8 @@ def fetch(directory, filename, url, expected):
 
 
 VIDEO_IMPORTS = {
+    b"_avcodec_open2": b"_AuroraAVOpen",
+    b"_avcodec_send_packet": b"_AuroraSendPacket",
     b"_avcodec_receive_frame": b"_AuroraVideoReceive",
     b"_avcodec_free_context": b"_AuroraVideoFree",
     b"_avcodec_flush_buffers": b"_AuroraVideoFlush",
