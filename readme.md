@@ -17,7 +17,7 @@ Android 版基于原生 Android TV 开发，采用 Material Design 3 视觉风�
 
 Android 5.0+，ARM64/ARM32 架构。
 
-[下载最新 Android 安装包](https://github.com/heavenke/Aurix/releases/latest/download/Aurix-v1.2.6.270102-release-signed.apk) · [更新日志](CHANGELOG.md)
+[下载最新 Android 安装包](https://github.com/heavenke/Aurix/releases/latest/download/Aurix-v1.2.5.261228-release-signed.apk) · [更新日志](CHANGELOG.md)
 
 ## iOS（iPhone）
 
