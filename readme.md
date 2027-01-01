@@ -56,26 +56,41 @@ iOS 17+
 
 ### Android 实机截图
 
-截图来自早期版本，播放设置以当前使用指南为准。
+#### 电视
 
-| 电视 | 平板 |
+| 大画面·双栏 | 频道墙·网格 |
 | --- | --- |
-| <img src="images/tv-live.png" alt="TV端直播界面" width="600"> | <img src="images/tablet-live.png" alt="触屏端直播界面" width="600"> |
-| <img src="images/tv-library.png" alt="TV端媒体库界面" width="600"> | <img src="images/tablet-library.png" alt="触屏端媒体库界面" width="600"> |
+| <img src="images/preview/tv-cinema.png" alt="电视 · 大画面·双栏" width="480"> | <img src="images/preview/tv-wall.png" alt="电视 · 频道墙·网格" width="480"> |
 
-| 手机直播页 | 手机媒体库 |
+| 观影台·频道带 | 直播频道面板 |
 | --- | --- |
-| <img src="images/phone-live.jpg" alt="手机端直播界面" width="600"> | <img src="images/phone-library.jpg" alt="手机端媒体库界面" width="600"> |
+| <img src="images/preview/tv-luna.png" alt="电视 · 观影台·频道带" width="480"> | <img src="images/preview/tv-channels.png" alt="电视 · 直播频道面板" width="480"> |
+
+| 全屏直播 | 影片详情 |
+| --- | --- |
+| <img src="images/preview/tv-fullscreen.png" alt="电视 · 全屏直播" width="480"> | <img src="images/preview/tv-detail.png" alt="电视 · 影片详情" width="480"> |
+
+#### 平板
+
+| 直播首页 | 影片详情 |
+| --- | --- |
+| <img src="images/preview/tablet-live.png" alt="平板 · 直播首页" width="480"> | <img src="images/preview/tablet-detail.png" alt="平板 · 影片详情" width="480"> |
+
+#### 手机
+
+| 直播首页 | 影片详情 | 添加媒体源 |
+| --- | --- | --- |
+| <img src="images/preview/phone-live.jpg" alt="Android 手机 · 直播首页" width="280"> | <img src="images/preview/phone-detail.jpg" alt="Android 手机 · 影片详情" width="280"> | <img src="images/preview/phone-add.jpg" alt="Android 手机 · 添加媒体源" width="280"> |
 
 ### iPhone 实机截图
 
-| 媒体库 | 影片详情 | 添加媒体源 |
+| 直播首页 | 影片详情 | 添加媒体库 |
 | --- | --- | --- |
-| <img src="images/ios-library.webp" alt="iPhone 媒体库" width="260"> | <img src="images/ios-detail.webp" alt="iPhone 影片详情" width="260"> | <img src="images/ios-add-source.webp" alt="iPhone 添加媒体源" width="260"> |
+| <img src="images/preview/iphone-live.png" alt="iPhone · 直播首页" width="280"> | <img src="images/preview/iphone-detail.png" alt="iPhone · 影片详情" width="280"> | <img src="images/preview/iphone-add.png" alt="iPhone · 添加媒体库" width="280"> |
 
-| 频道节目单 | 直播播控 |
+| 全屏直播 | 直播频道面板 |
 | --- | --- |
-| <img src="images/ios-live-guide.webp" alt="iPhone 频道与节目单面板" width="600"> | <img src="images/ios-live-controls.webp" alt="iPhone 直播播控面板" width="600"> |
+| <img src="images/preview/iphone-controls.png" alt="iPhone · 全屏直播" width="480"> | <img src="images/preview/iphone-channels.png" alt="iPhone · 直播频道面板" width="480"> |
 
 ## 致谢
 
